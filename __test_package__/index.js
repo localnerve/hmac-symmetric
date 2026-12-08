@@ -115,10 +115,9 @@ function extractTarPackage () {
   fs.mkdirSync(localNodeModulesPath, { recursive: true });
   
   // unpack it to local `node_modules`
-  tar.x({
-    C: localNodeModulesPath,
-    file: tarFileName,
-    sync: true
+  tar.extractSync({
+    cwd: localNodeModulesPath,
+    file: tarFileName
   });
 
   // remove old tar file
